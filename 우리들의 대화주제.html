@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리들의 대화 시간</title>
+    <style>
+        body {
+            background-color: #e3f2fd; /* 하늘색 배경 */
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 { color: #1976d2; margin-bottom: 1.5rem; }
+        .category-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 10px;
+            border: none;
+            border-radius: 10px;
+            background-color: #bbdefb;
+            color: #0d47a1;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover { background-color: #90caf9; transform: translateY(-2px); }
+        #display-area {
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+        .category-label { font-size: 0.9rem; color: #64b5f6; margin-bottom: 10px; }
+        .question-text { font-size: 1.25rem; font-weight: bold; color: #333; word-break: keep-all; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💬 대화의 시작</h1>
+    <p>나누고 싶은 주제를 선택해 보세요!</p>
+    
+    <div class="category-group">
+        <button onclick="pickRandom(1)">① 아이스브레이킹</button>
+        <button onclick="pickRandom(2)">② 신앙과 삶</button>
+        <button onclick="pickRandom(3)">③ 나를 돌아보기</button>
+        <button onclick="pickRandom(4)">④ 비전과 현재</button>
+    </div>
+
+    <div id="display-area">
+        <div class="category-label" id="selected-category">주제를 선택하면 질문이 나옵니다.</div>
+        <div class="question-text" id="question">"먼저 가볍게 인사를 나눠보세요!"</div>
+    </div>
+</div>
+
+<script>
+    const topics = {
+        1: {
+            title: "① 아이스브레이킹 (분위기 열기용)",
+            list: [
+                "요즘 가장 자주 듣는 찬양이나 노래는?",
+                "최근 가장 많이 웃었던 일은?",
+                "요즘 하루 중 가장 좋아하는 시간은 언제인가?",
+                "요즘 즐겨 먹는 음식 하나만 꼽는다면?",
+                "최근 본 콘텐츠(유튜브, 드라마, 영화) 중 기억에 남는 것",
+                "요즘 나를 가장 기분 좋게 만드는 작은 습관",
+                "최근 “아 이건 참 좋다”라고 느낀 순간"
+            ]
+        },
+        2: {
+            title: "② 신앙과 삶을 잇는 주제",
+            list: [
+                "요즘 하나님께 가장 자주 드리는 기도 제목은?",
+                "최근 말씀이나 설교 중 마음에 남아 있는 한 문장",
+                "신앙생활을 하면서 내 삶에서 달라진 한 가지",
+                "하나님이 나와 함께 계시다고 느꼈던 순간",
+                "신앙 때문에 선택이 달라졌던 경험",
+                "요즘 신앙생활에서 가장 고민되는 부분",
+                "하나님께 솔직히 털어놓고 싶은 마음 하나"
+            ]
+        },
+        3: {
+            title: "③ 나를 돌아보는 주제 (자기 성찰)",
+            list: [
+                "요즘 내 마음 상태를 한 단어로 표현한다면?",
+                "요즘 가장 많이 느끼는 감정은 무엇인가?",
+                "최근 스스로에게 “잘했다”고 말해주고 싶은 일",
+                "요즘 나를 가장 지치게 하는 것은?",
+                "요즘 내가 가장 필요하다고 느끼는 것 (휴식, 위로 등)",
+                "최근 나를 힘들게 했지만 배운 점이 있었던 경험",
+                "요즘 내 삶에서 정리하고 싶은 부분"
+            ]
+        },
+        4: {
+            title: "④ 비전과 현재를 바라보는 주제",
+            list: [
+                "요즘 가장 많이 고민하는 삶의 질문",
+                "1년 뒤의 나에게 꼭 해주고 싶은 말",
+                "요즘 나를 설레게 하는 작은 기대 하나",
+                "지금 내 삶에서 하나님께 맡기고 싶은 영역",
+                "앞으로 더 성장하고 싶은 부분",
+                "지금 나에게 가장 필요한 하나님의 성품",
+                "이번 예배를 통해 하나님께 기대하는 한 가지"
+            ]
+        }
+    };
+
+    function pickRandom(categoryId) {
+        const category = topics[categoryId];
+        const randomIndex = Math.floor(Math.random() * category.list.length);
+        
+        document.getElementById('selected-category').innerText = category.title;
+        document.getElementById('question').innerText = category.list[randomIndex];
+    }
+</script>
+
+</body>
+</html>
